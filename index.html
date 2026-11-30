@@ -131,6 +131,31 @@ section{padding:72px 0}
 .svc .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;margin-bottom:14px;color:var(--chrome)}
 .svc .ic svg{width:22px;height:22px}
 
+/* services: real photos, before/after */
+.ba{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;max-width:760px;margin:0 auto;background:#000;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.ba>img,.ba-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;background:rgba(12,12,13,.75);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+.ba-cap{text-align:center;color:#d5d9dd;font-weight:600;margin:14px 0 40px}
+.ba-cap span{display:block;font-weight:400;font-size:13px;color:#8e949b;margin-top:2px}
+.pcards{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.pcards{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.pcards{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:var(--ink-2);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden}
+.pcard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.pcard:hover img{transform:scale(1.04)}
+.pc-body{padding:18px 20px 22px}
+.pc-n{font-family:Anton,Impact,sans-serif;font-size:15px;color:var(--red);letter-spacing:.08em}
+.pcard h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;letter-spacing:.02em;margin:2px 0 8px;color:#fff}
+.pcard p{margin:0;color:#c2c7cd;font-size:15.5px}
+.also{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px;padding:16px 18px;border-radius:var(--radius);border:1px dashed rgba(255,255,255,.18)}
+.also b{color:#fff;margin-right:6px;font-size:15px}
+.also span{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:#e3e6e9}
+
 /* how it works */
 .steps{display:grid;gap:14px;grid-template-columns:1fr;counter-reset:s}
 @media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
@@ -166,7 +191,7 @@ section{padding:72px 0}
 .cta h2{font-size:clamp(38px,8vw,72px);margin:10px auto 14px;max-width:14ch}
 .cta p{color:#c7ccd2;max-width:40ch;margin:0 auto 28px;font-size:18px}
 .cta .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.cta .big-num{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(40px,9vw,76px);letter-spacing:.02em;margin:26px 0 0;text-decoration:none;background:linear-gradient(180deg,#fff 0%,#cfd4da 45%,#8c939b 55%,#e9ecef 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta .cta-num{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(40px,9vw,76px);letter-spacing:.02em;margin:26px 0 0;text-decoration:none;background:linear-gradient(180deg,#fff 0%,#cfd4da 45%,#8c939b 55%,#e9ecef 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 footer{background:#070708;color:#8e949b;font-size:14px;padding:34px 0 110px}
 footer .wrap{display:flex;flex-direction:column;gap:10px}
@@ -176,6 +201,7 @@ footer a{color:#c5cad0}
 
 /* phone sticky call bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1)}
+.bar{transition:transform .25s ease}.bar.hide{transform:translateY(110%)}
 .bar .btn{flex:1;min-height:52px;font-size:16px;padding:0 12px}
 @media(min-width:900px){.bar{display:none}footer{padding-bottom:40px}}
 
@@ -202,10 +228,10 @@ footer a{color:#c5cad0}
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
-  <div class="hero-photo" role="img" aria-label="Their trailer loaded with palm fronds at the dump"></div>
+  <div class="hero-photo" role="img" aria-label="Our trailer loaded with palm fronds at the dump"></div>
   <div class="wrap">
     <div class="kicker">Junk removal &middot; Cleanouts &middot; Demolition &middot; Seminole &amp; Pinellas</div>
-    <h1 class="display">Point at it. Mark hauls it away.</h1>
+    <h1 class="display">Point at it. We haul it away.</h1>
     <p class="lead">Text a photo of what needs to go and get a free quote back. Same-day or next-day pickup from a local, family-run crew.</p>
     <div class="ctas">
       <a class="btn btn-call" href="tel:+17273075239">
@@ -229,9 +255,9 @@ footer a{color:#c5cad0}
 <section class="reviews light" id="reviews" aria-labelledby="rev-h">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">What Pinellas says about Mark</div>
+      <div class="kicker">What Pinellas says about us</div>
       <h2 id="rev-h" class="display">83 reviews. Rated 5.0.</h2>
-      <p>Word for word from their Google reviews. Customers keep saying the same three things: he answers fast, shows up when he says, and the price is fair.</p>
+      <p>Word for word from our Google reviews. You keep telling us the same three things: we answer fast, we show up when we say, and the price is fair.</p>
     </div>
 
     <div class="score reveal">
@@ -250,7 +276,7 @@ footer a{color:#c5cad0}
           <span class="tag"><b>Quick quote</b> &middot; 2</span>
           <span class="tag"><b>Flexible scheduling</b> &middot; 2</span>
         </div>
-        <div class="note">Mark answers his reviews himself, one by one.</div>
+        <div class="note">Mark reads and answers every review himself.</div>
       </div>
     </div>
 
@@ -341,54 +367,33 @@ footer a{color:#c5cad0}
       <figure aria-hidden="true"><img src="assets/palms-lawn.jpg" alt="" loading="lazy"><figcaption>Yard work</figcaption></figure>
     </div>
   </div>
-  <div class="wrap"><p class="ribbon-note">Real jobs: photos from the Cornerstone Facebook page and from customers' Google reviews.</p></div>
+  <div class="wrap"><p class="ribbon-note">Real jobs: photos from our Facebook page and from your Google reviews.</p></div>
 </section>
 
 <section class="dark" id="services" aria-labelledby="svc-h">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">What they take care of</div>
+      <div class="kicker">What we take care of</div>
       <h2 id="svc-h" class="display">We tear it out. We haul it away.</h2>
-      <p>Homes and businesses, inside or out. Not sure it's on the list? Text a picture and ask.</p>
+      <p>Homes and businesses, inside or out. Not sure it's on the list? Text us a picture and ask.</p>
     </div>
-    <div class="svc">
-      <article class="reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h13v9H3zM16 10h3l2 3v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
-        <h3>Junk removal</h3>
-        <p>One couch or a full load. Loaded up and hauled off, recycled, donated or disposed of responsibly.</p>
-        <ul><li>Furniture</li><li>Appliances</li><li>Mattresses</li><li>Construction debris</li><li>Commercial</li></ul>
-      </article>
-      <article class="reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div>
-        <h3>Cleanouts</h3>
-        <p>Whole rooms, whole garages, whole houses. Left clean and ready for what's next.</p>
-        <ul><li>Garage &amp; attic</li><li>Storage units</li><li>Estate</li><li>Eviction</li><li>Hoarder</li><li>Move-outs</li></ul>
-      </article>
-      <article class="reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6zM11 7l-8 8 3 3 8-8"/></svg></div>
-        <h3>Demolition</h3>
-        <p>Torn out and hauled away in one trip, so you're ready for the install.</p>
-        <ul><li>Sheds</li><li>Decks</li><li>Fences</li><li>Pergolas</li><li>Screen enclosures</li><li>Hot tubs</li><li>Kitchens &amp; baths</li></ul>
-      </article>
-      <article class="reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22V12M12 12c0-5 4-8 8-8 0 5-3 8-8 8zM12 14c0-4-3-6-7-6 0 4 3 6 7 6z"/></svg></div>
-        <h3>Yard cleanups</h3>
-        <p>Overgrown beds, storm debris, leaves and stubborn plants, cleared and hauled.</p>
-        <ul><li>Yard waste</li><li>Storm debris</li><li>Flower beds</li><li>Mulch</li><li>Landscape work</li></ul>
-      </article>
-      <article class="reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h10M9 20V8l6-4v6M15 10h5M18 7v6"/></svg></div>
-        <h3>Pressure washing</h3>
-        <p>Houses, driveways, patios and decks, washed down.</p>
-        <ul><li>House washing</li><li>Driveways</li><li>Patios &amp; pool decks</li><li>Gutters</li></ul>
-      </article>
-      <article class="reveal">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></div>
-        <h3>Moving help &amp; handyman</h3>
-        <p>The heavy lifting and the small jobs on the list.</p>
-        <ul><li>Moving help</li><li>Furniture assembly</li><li>TV mounting</li><li>Rental upkeep</li></ul>
-      </article>
+
+    <div class="ba reveal" id="ba">
+      <img src="assets/garage-cleared.jpg" alt="The same garage after our cleanout" width="900" height="675">
+      <div class="ba-top"><img src="assets/garage-packed.jpg" alt="A packed garage before our cleanout" width="900" height="676"></div>
+      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+      <div class="ba-line"><span class="ba-knob" aria-hidden="true">&#8596;</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
     </div>
+    <p class="ba-cap">One garage, one visit. Drag to see the difference. <span>Photos from Jessica B.'s Google review.</span></p>
+
+    <div class="pcards">
+      <article class="pcard reveal"><img src="assets/garage-bags.jpg" alt="Bagged junk ready to haul from a garage" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">01</span><h3>Junk removal</h3><p>One couch or a full trailer. Furniture, appliances, mattresses, construction debris.</p></div></article>
+      <article class="pcard reveal"><img src="assets/garage-2.jpg" alt="A garage full of items before a cleanout" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">02</span><h3>Cleanouts</h3><p>Garages, attics, storage units, estates, move-outs. Left clean and ready for what's next.</p></div></article>
+      <article class="pcard reveal"><img src="assets/shed-demo.jpg" alt="An old shed before we tore it down" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">03</span><h3>Demolition</h3><p>Sheds, decks, fences, pergolas, hot tubs. Torn out and hauled off in one trip.</p></div></article>
+      <article class="pcard reveal"><img src="assets/yard-bed.jpg" alt="A front yard bed we cleared" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">04</span><h3>Yard cleanups</h3><p>Overgrown beds, storm debris, palm fronds. Cleared, mulched and hauled.</p></div></article>
+    </div>
+    <div class="also reveal"><b>We also do</b><span>Pressure washing</span><span>Moving help</span><span>Furniture assembly</span><span>TV mounting</span><span>Rental upkeep</span></div>
   </div>
 </section>
 
@@ -397,11 +402,11 @@ footer a{color:#c5cad0}
     <div class="sec-head reveal">
       <div class="kicker">How it works</div>
       <h2 id="how-h" class="display">You don't even need to be home.</h2>
-      <p>Send a picture of what needs to go and Mark sends a quote back.</p>
+      <p>Send a picture of what needs to go and we send a quote back.</p>
     </div>
     <ol class="steps">
       <li class="reveal"><b>Call or text a photo</b><span>(727) 307-5239, any day.</span></li>
-      <li class="reveal"><b>Get a free quote</b><span>Mark quotes from your photo.</span></li>
+      <li class="reveal"><b>Get a free quote</b><span>We quote from your photo.</span></li>
       <li class="reveal"><b>Same-day or next-day</b><span>Pickup on your schedule.</span></li>
       <li class="reveal"><b>Gone</b><span>Recycled, donated or disposed of responsibly.</span></li>
     </ol>
@@ -411,7 +416,7 @@ footer a{color:#c5cad0}
 <section class="dark" id="owner" aria-labelledby="own-h">
   <div class="wrap owner">
     <div class="reveal">
-      <div class="truck"><img src="assets/truck-logo.jpg" alt="The Cornerstone Cleanouts and Hauling logo on the side of their black truck" width="1080" height="410" loading="lazy"></div>
+      <div class="truck"><img src="assets/truck-logo.jpg" alt="The Cornerstone Cleanouts and Hauling logo on the side of our black truck" width="1080" height="410" loading="lazy"></div>
       <div class="cap">The truck you'll see in your driveway.</div>
     </div>
     <div class="reveal">
@@ -419,7 +424,7 @@ footer a{color:#c5cad0}
       <h2 id="own-h" class="display" style="font-size:clamp(34px,5vw,50px);margin:10px 0 18px">Meet Mark Luster</h2>
       <q>I'm not a big fancy company with ton of overhead so I don't need to charge crazy prices!!!</q>
       <div class="sig">Mark Luster, owner</div>
-      <p class="q2">A local, family-run business, started to help pay his kids' way through college. Customers mention Mark by name in review after review.</p>
+      <p class="q2">&ldquo;I started Cornerstone to help pay my kids&rsquo; way through college. It&rsquo;s still a family business: when you call, you get me.&rdquo;</p>
     </div>
   </div>
 </section>
@@ -441,8 +446,7 @@ footer a{color:#c5cad0}
       <div class="panel reveal">
         <h3>Hours</h3>
         <div class="hours">Open 24 hours</div>
-        <p>7 days a week, as listed on Google. Call or text any time.</p>
-        <a class="btn btn-call" href="tel:+17273075239" style="width:100%">Call (727) 307-5239</a>
+        <p>7 days a week. Call or text <a href="tel:+17273075239" style="font-weight:700;color:var(--text)">(727) 307-5239</a> any time.</p>
       </div>
     </div>
   </div>
@@ -460,7 +464,7 @@ footer a{color:#c5cad0}
       </a>
       <a class="btn btn-ghost" href="sms:+17273075239">Text a photo</a>
     </div>
-    <a class="big-num" href="tel:+17273075239">(727) 307-5239</a>
+    <div class="cta-num">(727) 307-5239</div>
   </div>
 </section>
 </main>
@@ -491,6 +495,17 @@ footer a{color:#c5cad0}
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+(function(){
+  var ba=document.getElementById('ba'); if(!ba) return;
+  var r=ba.querySelector('input'),t=ba.querySelector('.ba-top'),l=ba.querySelector('.ba-line');
+  function set(){var v=r.value;t.style.clipPath='inset(0 '+(100-v)+'% 0 0)';l.style.left=v+'%';}
+  r.addEventListener('input',set); set();
+})();
+(function(){
+  var bar=document.querySelector('.bar'),cta=document.getElementById('call');
+  if(!bar||!cta||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){bar.classList.toggle('hide',es[0].isIntersecting)},{threshold:0.15}).observe(cta);
 })();
 </script>
 </body>
