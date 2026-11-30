@@ -209,6 +209,14 @@ footer a{color:#c5cad0}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 2026-11-30: tidy bottom, even review grid */
+.cta{padding:64px 0}
+.cta p{margin-bottom:24px}
+.grid{column-count:auto!important;display:grid;gap:16px;grid-template-columns:1fr}
+.grid>.rcard{margin:0;display:block}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){footer{padding:28px 0 32px}}
 </style>
 </head>
 <body>
@@ -248,6 +256,88 @@ footer a{color:#c5cad0}
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open 24 hours, 7 days</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Based in Seminole, FL</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Free estimates</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">What we take care of</div>
+      <h2 id="svc-h" class="display">We tear it out. We haul it away.</h2>
+      <p>Homes and businesses, inside or out. Not sure it's on the list? Text us a picture and ask.</p>
+    </div>
+
+    <div class="ba reveal" id="ba">
+      <img src="assets/garage-cleared.jpg" alt="The same garage after our cleanout" width="900" height="675">
+      <div class="ba-top"><img src="assets/garage-packed.jpg" alt="A packed garage before our cleanout" width="900" height="676"></div>
+      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+      <div class="ba-line"><span class="ba-knob" aria-hidden="true">&#8596;</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+    </div>
+    <p class="ba-cap">One garage, one visit. Drag to see the difference. <span>Photos from Jessica B.'s Google review.</span></p>
+
+    <div class="pcards">
+      <article class="pcard reveal"><img src="assets/garage-bags.jpg" alt="Bagged junk ready to haul from a garage" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">01</span><h3>Junk removal</h3><p>One couch or a full trailer. Furniture, appliances, mattresses, construction debris.</p></div></article>
+      <article class="pcard reveal"><img src="assets/garage-2.jpg" alt="A garage full of items before a cleanout" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">02</span><h3>Cleanouts</h3><p>Garages, attics, storage units, estates, move-outs. Left clean and ready for what's next.</p></div></article>
+      <article class="pcard reveal"><img src="assets/shed-demo.jpg" alt="An old shed before we tore it down" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">03</span><h3>Demolition</h3><p>Sheds, decks, fences, pergolas, hot tubs. Torn out and hauled off in one trip.</p></div></article>
+      <article class="pcard reveal"><img src="assets/yard-bed.jpg" alt="A front yard bed we cleared" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">04</span><h3>Yard cleanups</h3><p>Overgrown beds, storm debris, palm fronds. Cleared, mulched and hauled.</p></div></article>
+    </div>
+    <div class="also reveal"><b>We also do</b><span>Pressure washing</span><span>Moving help</span><span>Furniture assembly</span><span>TV mounting</span><span>Rental upkeep</span></div>
+  </div>
+</section>
+
+<section class="light" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">How it works</div>
+      <h2 id="how-h" class="display">You don't even need to be home.</h2>
+      <p>Send a picture of what needs to go and we send a quote back.</p>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><b>Call or text a photo</b><span>(727) 307-5239, any day.</span></li>
+      <li class="reveal"><b>Get a free quote</b><span>We quote from your photo.</span></li>
+      <li class="reveal"><b>Same-day or next-day</b><span>Pickup on your schedule.</span></li>
+      <li class="reveal"><b>Gone</b><span>Recycled, donated or disposed of responsibly.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="dark" id="owner" aria-labelledby="own-h">
+  <div class="wrap owner">
+    <div class="reveal">
+      <div class="truck"><img src="assets/truck-logo.jpg" alt="The Cornerstone Cleanouts and Hauling logo on the side of our black truck" width="1080" height="410" loading="lazy"></div>
+      <div class="cap">The truck you'll see in your driveway.</div>
+    </div>
+    <div class="reveal">
+      <div class="kicker">Local &amp; family run</div>
+      <h2 id="own-h" class="display" style="font-size:clamp(34px,5vw,50px);margin:10px 0 18px">Meet Mark Luster</h2>
+      <q>I'm not a big fancy company with ton of overhead so I don't need to charge crazy prices!!!</q>
+      <div class="sig">Mark Luster, owner</div>
+      <p class="q2">&ldquo;I started Cornerstone to help pay my kids&rsquo; way through college. It&rsquo;s still a family business: when you call, you get me.&rdquo;</p>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="area" aria-labelledby="area-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Where &amp; when</div>
+      <h2 id="area-h" class="display">All of Pinellas County.</h2>
+    </div>
+    <div class="area">
+      <div class="panel reveal">
+        <h3>Service area</h3>
+        <p>Based in Seminole, serving Pinellas County and surrounding areas, including Pasco, Hillsborough and Manatee.</p>
+        <div class="chips">
+          <span class="home">Seminole</span><span>St. Petersburg</span><span>Clearwater</span><span>Largo</span><span>Pinellas Park</span><span>Dunedin</span><span>Palm Harbor</span><span>Tarpon Springs</span><span>Safety Harbor</span>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <h3>Hours</h3>
+        <div class="hours">Open 24 hours</div>
+        <p>7 days a week. Call or text <a href="tel:+17273075239" style="font-weight:700;color:var(--text)">(727) 307-5239</a> any time.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -370,88 +460,6 @@ footer a{color:#c5cad0}
   <div class="wrap"><p class="ribbon-note">Real jobs: photos from our Facebook page and from your Google reviews.</p></div>
 </section>
 
-<section class="dark" id="services" aria-labelledby="svc-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">What we take care of</div>
-      <h2 id="svc-h" class="display">We tear it out. We haul it away.</h2>
-      <p>Homes and businesses, inside or out. Not sure it's on the list? Text us a picture and ask.</p>
-    </div>
-
-    <div class="ba reveal" id="ba">
-      <img src="assets/garage-cleared.jpg" alt="The same garage after our cleanout" width="900" height="675">
-      <div class="ba-top"><img src="assets/garage-packed.jpg" alt="A packed garage before our cleanout" width="900" height="676"></div>
-      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
-      <div class="ba-line"><span class="ba-knob" aria-hidden="true">&#8596;</span></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
-    </div>
-    <p class="ba-cap">One garage, one visit. Drag to see the difference. <span>Photos from Jessica B.'s Google review.</span></p>
-
-    <div class="pcards">
-      <article class="pcard reveal"><img src="assets/garage-bags.jpg" alt="Bagged junk ready to haul from a garage" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">01</span><h3>Junk removal</h3><p>One couch or a full trailer. Furniture, appliances, mattresses, construction debris.</p></div></article>
-      <article class="pcard reveal"><img src="assets/garage-2.jpg" alt="A garage full of items before a cleanout" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">02</span><h3>Cleanouts</h3><p>Garages, attics, storage units, estates, move-outs. Left clean and ready for what's next.</p></div></article>
-      <article class="pcard reveal"><img src="assets/shed-demo.jpg" alt="An old shed before we tore it down" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">03</span><h3>Demolition</h3><p>Sheds, decks, fences, pergolas, hot tubs. Torn out and hauled off in one trip.</p></div></article>
-      <article class="pcard reveal"><img src="assets/yard-bed.jpg" alt="A front yard bed we cleared" loading="lazy" width="900" height="675"><div class="pc-body"><span class="pc-n">04</span><h3>Yard cleanups</h3><p>Overgrown beds, storm debris, palm fronds. Cleared, mulched and hauled.</p></div></article>
-    </div>
-    <div class="also reveal"><b>We also do</b><span>Pressure washing</span><span>Moving help</span><span>Furniture assembly</span><span>TV mounting</span><span>Rental upkeep</span></div>
-  </div>
-</section>
-
-<section class="light" id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">How it works</div>
-      <h2 id="how-h" class="display">You don't even need to be home.</h2>
-      <p>Send a picture of what needs to go and we send a quote back.</p>
-    </div>
-    <ol class="steps">
-      <li class="reveal"><b>Call or text a photo</b><span>(727) 307-5239, any day.</span></li>
-      <li class="reveal"><b>Get a free quote</b><span>We quote from your photo.</span></li>
-      <li class="reveal"><b>Same-day or next-day</b><span>Pickup on your schedule.</span></li>
-      <li class="reveal"><b>Gone</b><span>Recycled, donated or disposed of responsibly.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="dark" id="owner" aria-labelledby="own-h">
-  <div class="wrap owner">
-    <div class="reveal">
-      <div class="truck"><img src="assets/truck-logo.jpg" alt="The Cornerstone Cleanouts and Hauling logo on the side of our black truck" width="1080" height="410" loading="lazy"></div>
-      <div class="cap">The truck you'll see in your driveway.</div>
-    </div>
-    <div class="reveal">
-      <div class="kicker">Local &amp; family run</div>
-      <h2 id="own-h" class="display" style="font-size:clamp(34px,5vw,50px);margin:10px 0 18px">Meet Mark Luster</h2>
-      <q>I'm not a big fancy company with ton of overhead so I don't need to charge crazy prices!!!</q>
-      <div class="sig">Mark Luster, owner</div>
-      <p class="q2">&ldquo;I started Cornerstone to help pay my kids&rsquo; way through college. It&rsquo;s still a family business: when you call, you get me.&rdquo;</p>
-    </div>
-  </div>
-</section>
-
-<section class="light" id="area" aria-labelledby="area-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">Where &amp; when</div>
-      <h2 id="area-h" class="display">All of Pinellas County.</h2>
-    </div>
-    <div class="area">
-      <div class="panel reveal">
-        <h3>Service area</h3>
-        <p>Based in Seminole, serving Pinellas County and surrounding areas, including Pasco, Hillsborough and Manatee.</p>
-        <div class="chips">
-          <span class="home">Seminole</span><span>St. Petersburg</span><span>Clearwater</span><span>Largo</span><span>Pinellas Park</span><span>Dunedin</span><span>Palm Harbor</span><span>Tarpon Springs</span><span>Safety Harbor</span>
-        </div>
-      </div>
-      <div class="panel reveal">
-        <h3>Hours</h3>
-        <div class="hours">Open 24 hours</div>
-        <p>7 days a week. Call or text <a href="tel:+17273075239" style="font-weight:700;color:var(--text)">(727) 307-5239</a> any time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="cta" id="call" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="kicker" style="color:var(--steel)">Free estimates</div>
@@ -460,12 +468,11 @@ footer a{color:#c5cad0}
     <div class="ctas">
       <a class="btn btn-call" href="tel:+17273075239">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
-        Call now
+        Call (727) 307-5239
       </a>
       <a class="btn btn-ghost" href="sms:+17273075239">Text a photo</a>
     </div>
-    <div class="cta-num">(727) 307-5239</div>
-  </div>
+      </div>
 </section>
 </main>
 
